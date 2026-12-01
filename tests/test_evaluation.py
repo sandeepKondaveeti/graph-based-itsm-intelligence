@@ -15,6 +15,7 @@ class EvaluationTests(unittest.TestCase):
         records = synthetic_history(n=12)
         def predict(q, history):
             self.assertEqual(q.group, "")
+            self.assertTrue(all(i.day < q.day for i in history))
             return []
         result = evaluate(records, predict, 5, 10)
         self.assertEqual(result["n"], 5)
