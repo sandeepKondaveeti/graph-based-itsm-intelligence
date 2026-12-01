@@ -19,4 +19,16 @@ The demo compares text-only, graph-only and hybrid routing for an ambiguous time
 
 This is an independent, AI-assisted reference implementation using synthetic data, not employer source code. The example illustrates behavior, not production accuracy. Graph construction per query is intentionally simple and would be too expensive at scale. High-degree groups may dominate the walk. Mixing weights require validation on a chronological held-out set. The synthetic day field represents when a resolved record becomes available; a real dataset needs resolution timestamps.
 
-Next experiments: chronological evaluation against a stronger lexical baseline, metadata ablations, degree correction and cached graph snapshots.
+## Evaluation
+
+```sh
+python evaluation.py
+```
+
+The synthetic generator produces 180 incidents with overlapping symptoms, missing metadata and occasional incorrect CIs. Days 61–120 select the graph mixing weight by MRR; days 121–180 are reserved for rolling evaluation. Each query can see only records from earlier days. This simplified simulation assumes earlier incidents are already resolved.
+
+Compare BM25, cosine, PageRank and hybrid retrieval on top-1 accuracy, MRR, coverage and mean query latency. The metadata ablation removes service and CI from the query. These are synthetic sanity checks, not evidence of production accuracy. Timing includes graph construction and varies by machine.
+
+`explain.related_incidents` returns historical examples supporting a proposed group, with explicit matching fields. It does not claim to decompose the PageRank score.
+
+Next experiments: embedding retrieval, degree correction, separate creation and resolution timestamps, and cached graph snapshots.
