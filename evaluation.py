@@ -1,5 +1,4 @@
 """Small rolling evaluation; no query labels enter retrieval."""
-from collections import Counter
 from dataclasses import replace
 from math import log
 from random import Random
@@ -61,7 +60,7 @@ def evaluate(records, predictor, start_day, end_day=None):
             continue
         query = replace(item, group="")
         start = perf_counter()
-        ranked = predictor(query, records)
+        ranked = predictor(query, [i for i in records if i.day < query.day])
         elapsed.append((perf_counter()-start)*1000)
         groups = [g for g, _ in ranked]
         covered += bool(groups)
