@@ -32,3 +32,13 @@ Compare BM25, cosine, PageRank and hybrid retrieval on top-1 accuracy, MRR, cove
 `explain.related_incidents` returns historical examples supporting a proposed group, with explicit matching fields. It does not claim to decompose the PageRank score.
 
 Next experiments: embedding retrieval, degree correction, separate creation and resolution timestamps, and cached graph snapshots.
+
+## Fixed-cutoff snapshot benchmark
+
+`Snapshot(history, cutoff)` caches normalized adjacency and an inverted text index. Reuse it for queries at or after the cutoff; refresh it when new resolved records should become visible. The benchmark compares both implementations against the same frozen history, checks score equivalence to 1e-8, and reports build time separately from median batch-average query latency.
+
+```sh
+python benchmark_snapshot.py --history 180 --queries 20 --repeats 3
+```
+
+This measures warm snapshot reuse, not rolling index updates or production throughput. No speedup is asserted without executing the benchmark.
