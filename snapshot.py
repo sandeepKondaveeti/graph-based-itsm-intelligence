@@ -27,9 +27,10 @@ class Snapshot:
             norm = sqrt(sum(v*v for v in counts.values()))
             for term, count in counts.items():
                 self.postings[term].append((i.id, i.group, count/norm))
-        self.edges = {node: tuple((neighbor, w/sum(neighbors.values()))
-                                  for neighbor, w in neighbors.items())
-                      for node, neighbors in edges.items()}
+        self.edges = {}
+        for node, neighbors in edges.items():
+            degree = sum(neighbors.values())
+            self.edges[node] = tuple((neighbor, w/degree) for neighbor, w in neighbors.items())
 
     def rank(self, query, alpha=.85, graph_weight=.5):
         if query.day < self.cutoff or query.id in self.ids:
